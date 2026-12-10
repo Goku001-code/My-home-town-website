@@ -1,0 +1,385 @@
+/* Adapted from the Mustache Enthusiast template at freewebsitetemplates.com. */
+@font-face {
+    font-family: poller_oneregular;
+    src: url("../fonts/pollerone/pollerone-webfont.woff") format("woff");
+    font-display: swap;
+}
+@font-face {
+    font-family: leckerli_oneregular;
+    src: url("../fonts/leckerlione/leckerlione-regular-webfont.woff") format("woff");
+    font-display: swap;
+}
+
+body {
+	background: #fff;
+	font-family: Arial, Helvetica, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	line-height: 1;
+	margin: 0;
+	min-width: 960px;
+	padding: 0;
+}
+p {
+	color: #252525;
+	line-height: 24px;
+	margin: 0;
+	padding: 0;
+}
+p a {
+	color: #252525;
+	text-decoration: underline;
+}
+p a:hover {
+	color: #898989;
+}
+#header {
+	margin: 0 auto;
+	padding: 44px 0 50px;
+	text-align: center;
+	width: 960px;
+}
+#header a.logo {
+	display: block;
+	margin: 0 auto;
+	padding: 0;
+	width: 340px;
+}
+#header a.logo img {
+	border: 0;
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+#header ul {
+	margin: 0;
+	padding: 56px 0 0;
+}
+#header ul li {
+	display: inline;
+	list-style: none;
+	margin: 0;
+	padding: 0 19px;
+}
+#header ul li a {
+	color: #252525;
+	display: inline-block;
+	font-family: "Arial Black", Gadget, sans-serif;
+	font-size: 14px;
+	font-weight: normal;
+	margin: 0;
+	padding: 0 0 3px;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+#header ul li a:hover, #header ul li.selected a {
+	color: #0ba39c;
+}
+#body {
+	margin: 0;
+	padding: 0 0 30px;
+	text-align: center;
+}
+#body h1 {
+	color: #fff;
+	display: inline;
+	font-family: poller_oneregular;
+	font-size: 35px;
+	font-weight: normal;
+	margin: 0;
+	padding: 0;
+	text-transform: uppercase;
+}
+#body h1 span {
+	background: #252525;
+	display: inline-block;
+	padding: 15px 28px 12px;
+}
+
+/* Baglung colors, page widths, and responsive layout. */
+:root {
+    --pine: #204739;
+    --pale: #edf4ee;
+    --ink: #232b25;
+}
+* { box-sizing: border-box; }
+body {
+    min-width: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    background: #fbfaf6;
+}
+#header, #body {
+    width: min(960px, calc(100% - 2rem));
+    margin-inline: auto;
+}
+#header { padding: 28px 0 30px; }
+#header a.logo {
+    width: fit-content;
+    color: var(--pine);
+    font: clamp(2rem, 6vw, 3.25rem) leckerli_oneregular, Georgia, serif;
+    text-decoration: none;
+}
+#header ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .65rem 1.5rem;
+    padding: 18px 0 0;
+}
+#header ul li { padding: 0; }
+#header ul li.selected a, #header ul li a:hover {
+    color: var(--pine);
+    text-decoration: underline;
+    text-underline-offset: .3em;
+}
+#body { flex: 1; padding-bottom: 3rem; }
+#body h1 { font-size: clamp(1.45rem, 4vw, 2.2rem); }
+#body h1 span { background: var(--pine); }
+#body p { line-height: 1.65; }
+a:focus-visible { outline: 2px solid #9b4c20; outline-offset: 4px; }
+.intro {
+    max-width: 42rem;
+    margin: 1rem auto 1.35rem;
+}
+.feature { margin: 0; }
+.feature img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2.15;
+    object-fit: cover;
+    object-position: center 58%;
+    border-radius: .5rem;
+}
+.feature figcaption {
+    margin-top: .65rem;
+    font-size: .875rem;
+    line-height: 1.6;
+}
+.template-link {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: .7rem 1rem;
+    border: 1px solid var(--pine);
+    border-radius: .35rem;
+    background: var(--pale);
+    color: var(--pine);
+    font-weight: bold;
+}
+.page-details {
+    max-width: 44rem;
+    margin: 1.6rem auto 0;
+    text-align: left;
+}
+.page-details section + section { margin-top: 1.5rem; }
+.page-details h2 { color: var(--pine); margin: 0 0 .4rem; }
+.page-details p + p { margin-top: .75rem; }
+.panel {
+    max-width: 42rem;
+    margin: 1.4rem auto 0;
+    padding: 1.25rem;
+    background: var(--pale);
+    border-radius: .5rem;
+    text-align: left;
+}
+#footer { background: var(--pine); text-align: center; padding: 1.15rem 1rem; }
+#footer p { color: #fff; }
+@media (max-width: 568px) {
+    #header { padding: 20px 0 24px; }
+    #header ul { gap: .6rem 1rem; }
+    .feature img { aspect-ratio: 1.4; }
+}
+.photo-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+.photo-gallery figure {
+    margin: 0;
+    text-align: left;
+}
+
+.photo-gallery img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0.5rem;
+}
+
+.photo-gallery figcaption {
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 568px) {
+    .photo-gallery {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Baglung site refresh */
+:root {
+    --pine: #164e47;
+    --ink: #263a45;
+    --navy: #173d59;
+    --sky: #e5f2fc;
+    --mint: #e7f4ec;
+    --gold: #ffefcf;
+    --rose: #fbe9e4;
+    --clay: #803728;
+    --shadow: 0 10px 26px #143b5620;
+}
+body {
+    background: linear-gradient(180deg, #e3f1fa 0, #f5fbfa 24rem, #fffaf1 58rem);
+    border-top: 5px solid transparent;
+    border-image: linear-gradient(90deg, #247666 25%, #377ea9 25% 50%, #e8b453 50% 75%, #ca6d54 75%) 1;
+}
+#header, #body { width: min(1040px, calc(100% - 2rem)); }
+#header a.logo { color: var(--pine); }
+#header ul { gap: .55rem; }
+#header ul li a {
+    padding: .65rem .9rem;
+    border: 1px solid #b4d1dc;
+    border-radius: 999px;
+    background: #f5fbff;
+    color: var(--navy);
+    font-size: .78rem;
+    line-height: 1.2;
+}
+#header ul li.selected a,
+#header ul li a:hover {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #fff;
+}
+#body h1 span {
+    background: linear-gradient(120deg, var(--navy), var(--pine));
+    border-radius: .7rem;
+    box-shadow: var(--shadow);
+    line-height: 1.3;
+}
+#body p { color: var(--ink); }
+.intro { font-size: 1rem; }
+a:focus-visible { outline: 3px solid var(--clay); }
+.feature, .home-introduction, .photo-gallery figure { box-shadow: var(--shadow); }
+.feature {
+    overflow: hidden;
+    border-radius: .95rem;
+    background: var(--sky);
+    text-align: left;
+}
+.feature img { height: auto; border-radius: 0; }
+.feature figcaption { margin: 0; padding: .9rem 1.15rem 1rem; }
+.feature figcaption strong { color: var(--navy); font-size: 1.1rem; }
+.feature figcaption p { margin-top: .2rem; }
+.home-introduction {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, .85fr);
+    align-items: start;
+    gap: 1.4rem;
+    margin-top: 1.4rem;
+    padding: clamp(1rem, 3vw, 1.65rem);
+    background: var(--mint);
+    border-radius: .95rem;
+    text-align: left;
+}
+.home-introduction h2, .photo-gallery h2 {
+    color: var(--navy);
+    margin: 0 0 .45rem;
+    line-height: 1.25;
+}
+.home-introduction figure { margin: 0; }
+.home-introduction img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: .6rem;
+}
+.home-introduction figcaption {
+    margin-top: .45rem;
+    font-size: .82rem;
+    line-height: 1.55;
+}
+.home-introduction figcaption a { color: var(--navy); }
+.gallery-link, .template-link {
+    display: inline-block;
+    padding: .65rem .9rem;
+    border-radius: 999px;
+    font-weight: bold;
+    line-height: 1.3;
+}
+.gallery-link {
+    margin-top: .9rem;
+    background: var(--pine);
+    color: #fff;
+}
+.gallery-link:hover { background: var(--navy); }
+.template-link {
+    color: var(--clay);
+    background: var(--rose);
+    border-color: var(--clay);
+}
+.template-link:hover { background: var(--clay); color: #fff; }
+.photo-gallery { gap: clamp(1rem, 2.5vw, 1.6rem); }
+.photo-gallery figure {
+    overflow: hidden;
+    border-radius: .85rem;
+    border-bottom: 4px solid #4f9679;
+    background: var(--mint);
+}
+.photo-gallery figure:nth-child(even) {
+    border-bottom-color: #c58a31;
+    background: var(--gold);
+}
+.photo-gallery img {
+    height: auto;
+    border-radius: 0;
+}
+.photo-gallery figcaption { margin: 0; padding: .9rem 1.1rem 1.1rem; }
+.photo-gallery h2 { font-size: 1.15rem; }
+.page-details section, .panel {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #4f9679;
+    border-radius: .75rem;
+    background: var(--mint);
+    box-shadow: var(--shadow);
+}
+.page-details section:nth-child(even) {
+    border-left-color: #c58a31;
+    background: var(--gold);
+}
+.panel { border-left-color: #4c8bb4; background: var(--sky); overflow-wrap: anywhere; }
+.panel address p + p { margin-top: .4rem; }
+#footer { background: linear-gradient(120deg, var(--pine), var(--navy)); }
+@media (max-width: 620px) {
+    .home-introduction, .photo-gallery { grid-template-columns: 1fr; }
+    #header ul { gap: .45rem; }
+    #header ul li a { padding: .55rem .65rem; }
+}
+
+/* Homepage trip picker */
+.trip-picker {
+    margin: 0 auto 1.5rem;
+    max-width: 42rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #b6d7c9;
+    border-radius: .85rem;
+    background: var(--mint);
+    text-align: left;
+}
+.trip-picker h2 { margin: 0 0 .7rem; color: var(--navy); font-size: 1.2rem; }
+.trip-picker label { display: block; margin-bottom: .4rem; }
+.trip-picker-controls { display: flex; flex-wrap: wrap; gap: .5rem; }
+.trip-picker select, .trip-picker button {
+    padding: .55rem .7rem;
+    border: 1px solid var(--pine);
+    border-radius: .45rem;
+    font: inherit;
+}
+.trip-picker button { background: var(--pine); color: #fff; cursor: pointer; }
+.trip-picker button:hover { background: var(--navy); }
+.trip-picker p:not(:empty) { margin-top: .6rem; }
