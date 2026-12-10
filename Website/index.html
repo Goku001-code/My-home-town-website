@@ -1,0 +1,119 @@
+<!doctype html>
+<!-- Website template by freewebsitetemplates.com -->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Hometown</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header id="header">
+        <a class="logo" href="index.html">My Hometown</a>
+        <nav aria-label="Main navigation">
+            <ul id="navigation">
+                <li class="selected"><a href="index.html" aria-current="page">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+                <li><a href="gallery.html">Images</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main id="body">
+        <h1><span>Baglung District, Nepal</span></h1>
+
+        <p class="intro">
+            Welcome to Baglung, the hometown of Abishkar Kandel. Set in western
+            Nepal’s Gandaki Province, the district is known for its suspension
+            bridges, terraced hillsides, and views of the Himalayas.
+        </p>
+        <section class="trip-picker" aria-labelledby="trip-picker-heading">
+            <h2 id="trip-picker-heading">Where should you visit in Baglung?</h2>
+            <label for="trip-interest">Choose what you’d like to see</label>
+            <div class="trip-picker-controls">
+                <select id="trip-interest">
+                    <option value="">Choose an interest</option>
+                    <option value="mountains">Mountain views</option>
+                    <option value="temple">Temples</option>
+                    <option value="town">Town and markets</option>
+                </select>
+                <button id="trip-suggestion-button" type="button">Show suggestion</button>
+            </div>
+            <p id="trip-suggestion" role="status"></p>
+        </section>
+        <figure class="feature">
+            <img src="images/Dhaulagiri.jpg"
+                 alt="Snow-covered peaks on the horizon beyond forested ridges"
+                 width="6016" height="4016">
+            <figcaption>
+                <strong>Dhaulagiri above the hills</strong>
+                <p>The Dhaulagiri range is one of the mountain views you can see
+                   from places around Baglung, including Bhakunde and Panchakot.</p>
+            </figcaption>
+        </figure>
+        <section class="home-introduction" aria-labelledby="home-introduction-title">
+            <div>
+                <h2 id="home-introduction-title">From the bazaar to the hills</h2>
+                <p>Baglung Bazaar is the district headquarters. It sits above the
+                   Kali Gandaki gorge, with bridges linking communities across
+                   the surrounding valleys. Nearby, people visit Kalika Bhagawati
+                   Temple, a Hindu shrine dedicated to the goddess Kali.</p>
+                <a class="gallery-link" href="gallery.html">Explore the photo gallery</a>
+            </div>
+            <figure>
+                <img src="images/baglung-bazaar.jpg"
+                     alt="Baglung Bazaar and the Dhaulagiri range seen from Bhakunde"
+                     width="1600" height="1067" loading="lazy">
+                <figcaption>
+                    Baglung Bazaar from Bhakunde.
+                    <a href="https://commons.wikimedia.org/wiki/File:Baglung_Bazar_and_Dhaularigi.jpg">Photo by Princea1peace</a>,
+                    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+                    Resized.
+                </figcaption>
+            </figure>
+        </section>
+        <a class="template-link" href="https://freewebsitetemplates.com/preview/mustacheenthusiast/index.html">
+            View the original website template
+        </a>
+    </main>
+    <footer id="footer">
+        <p>Abiskar Kandel | 26224023</p>
+    </footer>
+    <script>
+        window.addEventListener("load", () => {
+            const name = window.prompt("What is your name?")?.trim() || "";
+            const greeting = name ? "Welcome, " + name + "!" : "Welcome!";
+            window.alert(greeting + " This website is about my hometown, Baglung, Nepal.");
+        });
+
+        function showSuggestion() {
+            const choice = document.getElementById("trip-interest").value;
+            const result = document.getElementById("trip-suggestion");
+
+            if (choice === "") {
+                result.textContent = "Choose an interest first.";
+                return;
+            }
+
+            if (choice === "mountains") {
+                result.textContent = "Visit Panchakot for views of the Dhaulagiri and Annapurna ranges on a clear day.";
+                return;
+            }
+
+            if (choice === "temple") {
+                result.textContent = "Visit Kalika Bhagawati Temple, a Hindu shrine near the Kali Gandaki River.";
+                return;
+            }
+
+            result.textContent = "Visit Baglung Bazaar to explore the local shops and see the district’s main town.";
+        }
+
+        document.getElementById("trip-interest").addEventListener("change", () => {
+            document.getElementById("trip-suggestion").textContent = "";
+        });
+
+        document.getElementById("trip-suggestion-button")
+            .addEventListener("click", showSuggestion);
+    </script>
+</body>
+</html>
